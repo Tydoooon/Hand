@@ -1,0 +1,34 @@
+{
+    "C_Cpp.default.configurationProvider": "",
+    "C_Cpp.default.mergeConfigurations": false,
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/Debug/compile_commands.json",
+    "C_Cpp.default.compilerPath": "arm-none-eabi-gcc",
+    "VsCodeTaskButtons.showCounter": true,
+    "VsCodeTaskButtons.tasks": [
+        {
+            "label": "$(wrench) Configure",
+            "task": "CMake Configure",
+            "tooltip": "Run CMake Configure Task"
+        },
+        {
+            "label": "$(tools) Build",
+            "task": "CMake Build",
+            "tooltip": "Run CMake Build Task"
+        },
+        {
+            "label": "$(chip) DAP-Link Flash",
+            "task": "Flash",
+            "tooltip": "Run Flash Task"
+        },
+        {
+            "label": "$(chip) StLink Flash",
+            "task": "StLink Flash",
+            "tooltip": "Run Flash Task"
+        },
+        {
+            "label": "$(wrench) Open STM32CubeMX",
+            "task": "Open_STM32CubeMX",
+            "tooltip": "Open STM32CubeMX Project"
+        }
+    ]
+}

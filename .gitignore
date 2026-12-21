@@ -1,0 +1,11 @@
+# CMakePresets.json 中的所有预设都在 build/ 下构建
+/build/
+
+# 本机 CMake 预设和复制到根目录的编译数据库
+/CMakeUserPresets.json
+/compile_commands.json
+
+# 编辑器索引缓存，保留 .vscode/ 中的共享任务和调试配置
+/.cache/
+/.vscode/ipch/
+/.vscode/*.browse.VC.db*
