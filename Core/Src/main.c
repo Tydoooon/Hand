@@ -19,11 +19,13 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "spi.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "app_usart.h"
+#include "dev_icm42688.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -88,8 +90,15 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_SPI2_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
+  APP_ICMDate_Send();
+  // ICM42688_Status init_status;
+
+  // init_status = ICM42688_Init();
+
+  // printf("ICM42688 Init Status: %d\r\n", (int)init_status);
   /* USER CODE END 2 */
 
   /* Infinite loop */

@@ -5,6 +5,21 @@
             "cwd": "${workspaceFolder}",
             "type": "cortex-debug",
             "request": "launch",
+            "name": "Debug with ST-Link",
+            "servertype": "openocd",
+            "executable": "${workspaceFolder}/build/Debug/firmware.elf",
+            "preLaunchTask": "CMake Build",
+            "runToEntryPoint": "main",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "toolchainPrefix": "arm-none-eabi"
+        },
+        {
+            "cwd": "${workspaceFolder}",
+            "type": "cortex-debug",
+            "request": "launch",
             "name": "cmsis-dap",
             "servertype": "openocd",
             "executable": "${workspaceFolder}/build/Debug/firmware.elf",

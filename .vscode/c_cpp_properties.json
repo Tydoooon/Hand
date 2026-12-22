@@ -1,0 +1,21 @@
+{
+
+    "configurations": [
+
+        {
+
+            "name": "CMake",
+
+            "configurationProvider": "",
+
+            "compilerPath": "arm-none-eabi-gcc",
+
+            "compileCommands": "${workspaceFolder}/build/Debug/compile_commands.json"
+
+        }
+
+    ],
+
+    "version": 4
+
+}
