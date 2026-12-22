@@ -19,12 +19,14 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "spi.h"
+#include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app_usart.h"
+#include "app_icm42688.h"
 #include "dev_icm42688.h"
 /* USER CODE END Includes */
 
@@ -46,7 +48,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+volatile uint8_t icm_flag = 0;
+volatile uint32_t tick_ms = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -57,7 +60,14 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  if(htim -> Instance == TIM6)//10ms中断
+  {
+    tick_ms += 10U;
+    icm_flag = 1;
+  }
+}
 /* USER CODE END 0 */
 
 /**
@@ -91,9 +101,10 @@ int main(void)
   MX_GPIO_Init();
   MX_SPI2_Init();
   MX_USART2_UART_Init();
+  MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
-
-  APP_ICMDate_Send();
+  HAL_TIM_Base_Start_IT(&htim6);
+  ICM42688_Init();
   // ICM42688_Status init_status;
 
   // init_status = ICM42688_Init();
@@ -103,8 +114,21 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  bool icm_calibration_done = false;
   while (1)
   {
+    if(icm_flag == 1)
+    {
+      icm_flag = 0;
+      if (!icm_calibration_done)
+      {
+        icm_calibration_done = APP_ICM_Celi_Task();
+      }
+      else
+      {
+        APP_ICMStart_updateangles(tick_ms);
+      }
+    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
