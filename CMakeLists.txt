@@ -51,7 +51,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     BSP/bsp_icm42688.c
     BSP/bsp_usart.c
     DEV/dev_icm42688.c
+    APP/app_icm42688.c
     APP/app_usart.c
+    APP/app_icm42688.c
 )
 
 # Add include paths
@@ -72,6 +74,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
 
     # Add user defined libraries
+    m
 )
 
 target_link_options(${CMAKE_PROJECT_NAME} PRIVATE
