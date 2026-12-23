@@ -11,6 +11,10 @@ void APP_ICMDate_Send(void)
     pitch = return_pitch();
     yaw = return_yaw();
 
+    // roll = return_ax();
+    // pitch = return_ay();
+    // yaw = return_az();
+
     printf("%.2f,%.2f,%.2f\n",
             roll,
             pitch,

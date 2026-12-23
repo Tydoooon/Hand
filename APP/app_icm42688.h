@@ -8,6 +8,16 @@
 
 #define APP_ICM42688_CALIBRATION_MAX_SAMPLES 256U
 
+/* 选择 ICM42688 相对 APP 坐标系的安装方向。 */
+#define APP_ICM42688_MOUNT_DEFAULT 0U
+#define APP_ICM42688_MOUNT_FLIP_X  1U
+#define APP_ICM42688_MOUNT_FLIP_Y  2U
+
+/* 修改此宏即可选择安装方向，校准会在该坐标系下重新采集。 */
+#ifndef APP_ICM42688_MOUNT_ORIENTATION
+#define APP_ICM42688_MOUNT_ORIENTATION APP_ICM42688_MOUNT_FLIP_Y
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -19,6 +29,11 @@ typedef struct
     float yaw_deg;      /* 相对初始方向的偏航角 */
     uint32_t last_tick_ms;
     bool initialized;
+    /* 以下为滤波器的跨帧状态，和角度一起清零即可重新初始化。 */
+    float gravity[3];          /* 机体系中的单位重力方向，水平时为 [0, 0, 1] */
+    float gravity_variance;
+    float integrated_yaw_deg;  /* 陀螺仪积分得到的相对偏航角，平滑前 */
+    float yaw_variance;
 } APP_ICM42688_Angles;
 
 /* 零漂校准结果。校准时传感器应保持静止，且 Z 轴朝上。 */
@@ -30,7 +45,7 @@ typedef struct
 } APP_ICM42688_Calibration;
 
 /* 首次使用时将 angles 清零，之后每次读取成功都传入同一对象和当前毫秒时间戳。
- * 以水平时 Z 轴朝上为准，适用于静止或缓慢转动。 */
+ * 水平时 Z 轴朝上，首帧须接近 1 g。偏航以初始方向为参考，可能随时间漂移。 */
 bool APP_ICM42688_UpdateAngles(const ICM42688_Data *imu, uint32_t tick_ms,
                                APP_ICM42688_Angles *angles);
 
@@ -41,7 +56,9 @@ void APP_ICMStart_updateangles(uint32_t tick_ms);
 float return_roll(void);
 float return_pitch(void);
 float return_yaw(void);
-
+float return_ax(void);
+float return_ay(void);
+float return_az(void);
 /* 返回 n 个样本的平均值。参数无效时返回 NAN。 */
 float mean(const float *x, uint16_t n);
 

@@ -127,6 +127,7 @@ int main(void)
       else
       {
         APP_ICMStart_updateangles(tick_ms);
+        APP_ICMDate_Send();
       }
     }
     /* USER CODE END WHILE */
